@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="宿題やテスト勉強でつまずいたときに、教科ごとに似た質問を探せる高校生向けの勉強掲示板。">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>つまずきノート | 高校生の勉強掲示板</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="board.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon" aria-hidden="true"><span></span></span>
+        <span>つまずきノート</span>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a class="nav-link" href="#questions">質問一覧</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell main-content" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-copy">
+        <p class="hero-label">高校生のための勉強掲示板</p>
+        <h1 id="site-title">つまずきノート</h1>
+        <p class="hero-description">宿題やテスト勉強で手が止まったら、<wbr>教科を選んで似た質問を探してみよう。</p>
+        <a class="hero-link" href="#questions">質問を探す</a>
+      </div>
+      <img class="hero-image" src="assets/study-desk.jpg" width="1120" height="630" alt="">
+    </section>
+
+    <section class="board" id="questions" aria-labelledby="board-title" tabindex="-1">
+      <div class="board-heading">
+        <div>
+          <h2 id="board-title">質問一覧</h2>
+          <p>勉強中のつまずきを集めたサンプルです。</p>
+        </div>
+        <span class="question-count" id="question-count" role="status" hidden></span>
+      </div>
+
+      <div class="subject-filters" id="subject-filters" role="group" aria-label="教科で絞り込む" hidden>
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="question-list">すべて</button>
+        <button type="button" data-filter="math" aria-pressed="false" aria-controls="question-list">数学</button>
+        <button type="button" data-filter="english" aria-pressed="false" aria-controls="question-list">英語</button>
+        <button type="button" data-filter="science" aria-pressed="false" aria-controls="question-list">理科</button>
+      </div>
+
+      <ul class="question-list" id="question-list">
+        <li data-subject="math">
+          <details class="question-card" open>
+            <summary>
+              <span class="subject">数学</span>
+              <span class="question-title">負の数で割ると不等号が逆になるのはなぜ？</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <dl class="question-notes">
+              <div class="note note-tried">
+                <dt>試したこと</dt>
+                <dd>−2x + 3 &gt; 7 の両辺から 3 を引いて、−2x &gt; 4 にした。</dd>
+              </div>
+              <div class="note note-stuck">
+                <dt>つまずいたところ</dt>
+                <dd>両辺を −2 で割ると、なぜ不等号の向きが変わって x &lt; −2 になるのか分からない。</dd>
+              </div>
+            </dl>
+          </details>
+        </li>
+        <li data-subject="english">
+          <details class="question-card">
+            <summary>
+              <span class="subject">英語</span>
+              <span class="question-title">現在完了と過去形はどう使い分ける？</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <dl class="question-notes">
+              <div class="note note-tried">
+                <dt>試したこと</dt>
+                <dd>教科書の例文「<span lang="en">I lost my key yesterday.</span>」と「<span lang="en">I have lost my key.</span>」を日本語に訳した。</dd>
+              </div>
+              <div class="note note-stuck">
+                <dt>つまずいたところ</dt>
+                <dd>どちらも「鍵をなくした」と訳せるので、今も鍵が見つかっていない場面ではどちらが自然か迷う。</dd>
+              </div>
+            </dl>
+          </details>
+        </li>
+        <li data-subject="science">
+          <details class="question-card">
+            <summary>
+              <span class="subject">理科</span>
+              <span class="question-title">回路のどこに電流計をつなげばいい？</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <dl class="question-notes">
+              <div class="note note-tried">
+                <dt>試したこと</dt>
+                <dd>豆電球が2つ並列につながった回路図を描いて、電流の流れる向きを矢印で書き込んだ。</dd>
+              </div>
+              <div class="note note-stuck">
+                <dt>つまずいたところ</dt>
+                <dd>片方の豆電球を流れる電流だけを測るには、分岐の前と分岐したあとのどちらに電流計を入れるのか迷った。</dd>
+              </div>
+            </dl>
+          </details>
+        </li>
+        <li data-subject="math">
+          <details class="question-card">
+            <summary>
+              <span class="subject">数学</span>
+              <span class="question-title">二次関数の平方完成で、外に出した数はどうなる？</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <dl class="question-notes">
+              <div class="note note-tried">
+                <dt>試したこと</dt>
+                <dd>y = 2x² + 8x + 3 を、y = 2(x² + 4x) + 3 に書き換えた。</dd>
+              </div>
+              <div class="note note-stuck">
+                <dt>つまずいたところ</dt>
+                <dd>かっこの中を (x + 2)² にするとき、外側で引く数が 4 なのか 8 なのか分からなくなった。</dd>
+              </div>
+            </dl>
+          </details>
+        </li>
+        <li data-subject="english">
+          <details class="question-card">
+            <summary>
+              <span class="subject">英語</span>
+              <span class="question-title">「〜すること」は <span lang="en">to</span> と <span lang="en">-ing</span> のどちらで書く？</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <dl class="question-notes">
+              <div class="note note-tried">
+                <dt>試したこと</dt>
+                <dd>「読むことが好き」と「読み始めたい」を <span lang="en">like</span> と <span lang="en">want</span> を使って英語にしてみた。</dd>
+              </div>
+              <div class="note note-stuck">
+                <dt>つまずいたところ</dt>
+                <dd>日本語では同じ「〜すること」でも、前の動詞によって後ろの形が変わるのか判断できない。</dd>
+              </div>
+            </dl>
+          </details>
+        </li>
+        <li data-subject="science">
+          <details class="question-card">
+            <summary>
+              <span class="subject">理科</span>
+              <span class="question-title">中和滴定の計算で、係数の 2 はどこに掛ける？</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <dl class="question-notes">
+              <div class="note note-tried">
+                <dt>試したこと</dt>
+                <dd>硫酸と水酸化ナトリウムの反応式を書き、それぞれの濃度に体積を掛けて物質量を求めた。</dd>
+              </div>
+              <div class="note note-stuck">
+                <dt>つまずいたところ</dt>
+                <dd>反応式では硫酸 1 mol に水酸化ナトリウムが 2 mol 必要になる。この比を物質量の式に入れるとき、どちらを 2 倍にするのか迷った。</dd>
+              </div>
+            </dl>
+          </details>
+        </li>
+      </ul>
+      <p class="empty-state" id="empty-state" hidden>この教科の質問はまだありません</p>
+    </section>
+  </main>
+</body>
+</html>
